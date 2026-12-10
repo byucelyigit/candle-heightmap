@@ -1,5 +1,9 @@
 # Candle Height Map Karşılaştırıcı
 
+![Candle Height Map Karşılaştırıcı — fark haritası ve ölçüm sonuçları](./ekran-goruntusu.png)
+
+[![Candle Height Map Karşılaştırıcı demo videosu](https://i.ytimg.com/vi/QkKQiAViD34/hqdefault.jpg)]([https://www.youtube.com/watch?v=QkKQiAViD34])
+
 Candle ile alınmış iki `.map` dosyasını aynı XY koordinatlarında karşılaştıran tarayıcı uygulaması. Klasik Candle ve v3 biçimlerini destekler. Ham ve ofsetsiz Z farkı, tolerans dışı ölçümler ve CSV çıktısı sunar. Ölçüm dosyaları tarayıcıda işlenir.
 
 Arayüzdeki **TR / EN** düğmeleri ölçüm sonuçları, hata mesajları ve CSV çıktısı dahil uygulama dilini değiştirir. Seçiminiz tarayıcıda hatırlanır.
