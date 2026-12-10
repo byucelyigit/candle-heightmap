@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Candle prob ölçümlerini XY koordinatlarında karşılaştırın ve Z farklarını inceleyin." data-i18n-content="description">
+<title data-i18n="pageTitle">Candle Height Map Karşılaştırıcı</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Candle <span>·</span> <span class="brand-label" data-i18n="branding">Prob Analizi</span></div>
+  <div class="header-controls">
+    <div class="privacy"><span aria-hidden="true"></span><span class="privacy-label" data-i18n="privacy">Dosyalar tarayıcıda işlenir</span></div>
+    <div id="language" class="language" role="group" aria-label="Dil" data-i18n-aria-label="language">
+      <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1 data-i18n="heading">Height Map Karşılaştırıcı</h1><p data-i18n="intro">İki prob taramasını aynı XY noktalarında karşılaştırın. Z farklarını görün ve ölçümün ne kadar tekrarlanabilir olduğunu değerlendirin.</p></div>
+    <button id="demo" class="btn secondary" type="button" data-i18n="demo">Örnek ölçümleri yükle</button>
+  </section>
+  <section class="inputs" aria-label="Ölçüm dosyaları" data-i18n-aria-label="files">
+    <div class="file-card" data-slot="0">
+      <div class="file-top"><span class="letter">A</span><h2 data-i18n="reference">Referans ölçüm</h2><button class="clear" type="button" aria-label="Referans dosyasını kaldır" data-i18n-aria-label="removeA" title="Dosyayı kaldır" data-i18n-title="remove">×</button></div>
+      <label class="drop"><input type="file" accept=".map,.txt,text/plain"><span class="upload" aria-hidden="true">↥</span><span><strong class="filename">Dosya seçin veya bırakın</strong><small class="fileinfo">Candle .map</small></span></label>
+      <p class="file-error" role="alert" hidden></p>
+    </div>
+    <div class="file-card" data-slot="1">
+      <div class="file-top"><span class="letter second">B</span><h2 data-i18n="repeat">Tekrar ölçümü</h2><button class="clear" type="button" aria-label="Tekrar dosyasını kaldır" data-i18n-aria-label="removeB" title="Dosyayı kaldır" data-i18n-title="remove">×</button></div>
+      <label class="drop"><input type="file" accept=".map,.txt,text/plain"><span class="upload" aria-hidden="true">↥</span><span><strong class="filename">Dosya seçin veya bırakın</strong><small class="fileinfo">Candle .map</small></span></label>
+      <p class="file-error" role="alert" hidden></p>
+    </div>
+    <div class="tolerance-card">
+      <label for="tolerance" data-i18n="tolerance">Z farkı toleransı</label>
+      <div class="number-entry"><span>±</span><input id="tolerance" inputmode="decimal" value="0,020" aria-describedby="tolerance-help"><span>mm</span></div>
+      <div id="tolerance-help">20 µm · PCB için örnek eşik</div>
+      <div class="presets" aria-label="Hazır toleranslar" data-i18n-aria-label="presets"><button type="button" data-tol="0.01">10 µm</button><button type="button" data-tol="0.02">20 µm</button><button type="button" data-tol="0.05">50 µm</button></div>
+    </div>
+  </section>
+  <section id="verdict" class="verdict" role="status" aria-live="polite">
+    <div class="verdict-icon" id="verdict-icon" aria-hidden="true">i</div>
+    <div><div id="mode" class="mode"></div><h2 id="status-title">Karşılaştırmaya hazır</h2><p id="status-text">İki Candle .map dosyasını seçin.</p></div>
+  </section>
+  <div id="results" hidden>
+    <section id="metrics" class="metrics" aria-label="Ölçüm özeti" data-i18n-aria-label="summary"></section>
+    <div class="dashboard">
+      <section class="panel map-panel">
+        <div class="panel-head"><div><h2 data-i18n="mapHeading">Z farkı haritası</h2><p id="map-caption">B − A · mm</p></div>
+        <div class="segmented" aria-label="Harita görünümü" data-i18n-aria-label="mapView"><button type="button" data-view="raw" data-i18n="raw">Ham fark</button><button type="button" data-view="shape" data-i18n="adjusted">Ofsetsiz fark</button></div></div>
+        <canvas id="map" tabindex="0" aria-label="Z farkı haritası. Ölçüm noktalarını gezmek için yön tuşlarını kullanın." data-i18n-aria-label="mapKeys"></canvas>
+        <div class="legend"><div class="legend-label"><span id="legend-min"></span><span>0</span><span id="legend-max"></span></div><div class="gradient"></div><p><span class="miss-dot"></span> <span data-i18n="missingLegend">Eksik / eşleşmedi</span> <span class="out-ring"></span> <span data-i18n="out">Tolerans dışı</span></p></div>
+        <div id="inspection" class="inspection">Bir hücreye gelerek veya tıklayarak ölçümleri inceleyin.</div>
+      </section>
+      <aside class="panel detail-panel">
+        <div class="panel-head"><div><h2 data-i18n="summary">Ölçüm özeti</h2><p data-i18n="validPoints">Ortak ve geçerli noktalar</p></div></div>
+        <dl id="details"></dl>
+        <div class="method"><strong data-i18n="howToRead">Sonucu nasıl okumalı?</strong><p data-i18n="method">Ham fark, dosyalardaki B − A değeridir. Ofsetsiz görünüm, farkların medyanını çıkararak yüzey şeklinin ne kadar benzer kaldığını gösterir.</p><p data-i18n="accuracy">İki tarama tekrarlanabilirliği gösterir. Mutlak Z doğruluğu için bağımsız bir referans ölçüm gerekir.</p></div>
+      </aside>
+    </div>
+    <section class="panel table-panel">
+      <div class="panel-head"><div><h2 data-i18n="pointComparison">Nokta karşılaştırması</h2><p id="table-info">En büyük farktan itibaren</p></div><div class="table-actions"><label><input type="checkbox" id="only-out"> <span data-i18n="onlyOut">Yalnız tolerans dışı</span></label><button type="button" class="btn secondary" id="export" data-i18n="download">CSV indir</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th>X (mm)</th><th>Y (mm)</th><th>A (mm)</th><th>B (mm)</th><th data-i18n="rawColumn">Ham fark (mm)</th><th data-i18n="adjustedColumn">Ofsetsiz fark (mm)</th><th data-i18n="status">Durum</th></tr></thead><tbody id="points"></tbody></table></div>
+      <div id="pagination" class="pagination"><button type="button" id="prev" class="btn secondary" data-i18n="previous">Önceki</button><span id="page-info"></span><button type="button" id="next" class="btn secondary" data-i18n="next">Sonraki</button></div>
+    </section>
+  </div>
+  <footer data-i18n="footer">Aynı fiziksel XY sıfırını ve aynı bağlama koşullarını kullanın. Izgaralar farklıysa yalnız ortak XY noktaları karşılaştırılır.</footer>
+</main>
+</body>
+</html>
