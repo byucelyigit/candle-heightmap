@@ -14,8 +14,6 @@ Compare two Candle `.map` files at matching XY coordinates. The app supports cla
 
 Use **TR / EN** to switch languages. The app remembers your preference in the browser.
 
-To publish the app, upload the contents of this folder to the root of your GitHub repository. Under **Settings → Pages**, select **Deploy from a branch**, then **main** and **/ (root)**. For local use, run `python -m http.server 8000` in this folder and open [localhost:8000](http://localhost:8000).
-
 # Candle Height Map Karşılaştırıcı
 
 Candle çok kullanılan bir cnc kontrol yazılımıdır. Uygulamada, yüzey işlerken (pcb imalatı vs.) yükseklik farklarını telafi etmek için güçlü bir yükseklik haritası oluşturma aracı bulunmaktadır. (aşağıdaki videoda bu aracın kullanımı ile ilgili bir örnek yer almaktadır) Araç, cnc'deki ölçüm yöntemine göre yüzeydeki noktalardan ölçüm alarak bir harita oluşturmaktadır. Yüzey işleme işinden beklenen hassasiyete bağlı olarak bazen birden fazla harita oluşturmak ve iki haritadaki farklara bakarak ölçme işleminin doğruluğundan emin olmak gerekmektedir. (bir çok durumda haritalar arasında çeşitli sebeplerden farklar oluşacaktır. Gevşek bir vida, ölçme sensörü sorunları, sensörün malzeme içine girmesi veya malzemeyi itmesi vs) Hangi haritanın kullanılacağına karar vermek için harita ölçümleri arasındaki farkların kabul edilebilir limitler içinde olduğunun görülmesi işleme kalitesi açısından önemlidir. 
