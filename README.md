@@ -25,7 +25,7 @@ Bu tarayıcı uygulaması iki harita verisini karşılaştırır ve görsel olar
 
 Aşağıdaki videoda Candle uygulaması ile yükseklik haritası oluşturma işlemi gösterilmektedir:
 
-[![Candle Height Map Karşılaştırıcı demo videosu](https://i.ytimg.com/vi/QkKQiAViD34/hqdefault.jpg)]([https://www.youtube.com/watch?v=QkKQiAViD34])
+[![Candle Height Map Karşılaştırıcı demo videosu](https://i.ytimg.com/vi/QkKQiAViD34/hqdefault.jpg)](https://www.youtube.com/watch?v=QkKQiAViD34)
 
 Candle ile alınmış iki `.map` dosyasını aynı XY koordinatlarında karşılaştıran tarayıcı uygulaması. Klasik Candle ve v3 biçimlerini destekler. Ham ve ofsetsiz Z farkı, tolerans dışı ölçümler ve CSV çıktısı sunar. Ölçüm dosyaları tarayıcıda işlenir.
 
