@@ -32,13 +32,3 @@ Aşağıdaki videoda Candle uygulaması ile yükseklik haritası oluşturma işl
 Candle ile alınmış iki `.map` dosyasını aynı XY koordinatlarında karşılaştıran tarayıcı uygulaması. Klasik Candle ve v3 biçimlerini destekler. Ham ve ofsetsiz Z farkı, tolerans dışı ölçümler ve CSV çıktısı sunar. Ölçüm dosyaları tarayıcıda işlenir.
 
 Arayüzdeki **TR / EN** düğmeleri ölçüm sonuçları, hata mesajları ve CSV çıktısı dahil uygulama dilini değiştirir. Seçiminiz tarayıcıda hatırlanır.
-
-## GitHub Pages
-
-Bu klasörün içindeki dosyaları deponun kök dizinine yükleyin. GitHub'da **Settings → Pages → Deploy from a branch → main → / (root) → Save** yolunu izleyin.
-
-## Yerel kullanım
-
-Python 3 kuruluysa bu klasörde `python -m http.server 8000` çalıştırın ve [localhost:8000](http://localhost:8000) adresini açın.
-
-Uygulama açıldığında örnek ölçümler görünür. Kendi karşılaştırmanızı yapmak için A ve B alanlarına iki Candle dosyası bırakın. Sonuçlar tekrarlanabilirliği değerlendirir. Mutlak Z doğruluğu bağımsız bir referans ölçüm gerektirir.
