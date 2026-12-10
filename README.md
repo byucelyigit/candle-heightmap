@@ -1,5 +1,7 @@
 # Candle Height Map Comparator
 
+Browser application: https://byucelyigit.github.io/candle-heightmap/
+
 Candle is a widely used CNC control application. It includes a powerful height mapping tool that compensates for variations in surface height during operations such as PCB milling. The video below shows an example of how to use this tool.
 
 The tool builds a height map by probing points across the workpiece surface. Depending on the precision required, it can be useful to run two or more scans and compare the resulting maps to check whether the measurements are repeatable. Differences can arise for several reasons, including a loose screw, a faulty probe, or a probe tip that indents or shifts the workpiece during measurement.
